@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="818 Barbershop — мужской барбершоп в Ташкенте.">
+
+    <title>818 — Barbershop</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --bg: #08090a;
+            --card: #111315;
+            --card-hover: #17191b;
+            --text: #f5f5f2;
+            --muted: #969999;
+            --line: rgba(255,255,255,0.11);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 36px));
+            margin: auto;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            z-index: 100;
+
+            padding: 20px 0;
+
+            background: linear-gradient(
+                180deg,
+                rgba(8,9,10,0.95),
+                rgba(8,9,10,0.5),
+                transparent
+            );
+
+            transition: 0.3s;
+        }
+
+        header.scrolled {
+            background: rgba(8,9,10,0.9);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+
+            color: #bdbfbf;
+        }
+
+        .nav-links a {
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 100svh;
+
+            display: flex;
+            align-items: flex-end;
+
+            position: relative;
+
+            padding: 150px 0 75px;
+
+            /* БЕЗ ФОТО */
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(255,255,255,0.07),
+                    transparent 28%
+                ),
+                linear-gradient(
+                    180deg,
+                    #111315 0%,
+                    #08090a 100%
+                );
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .location-label {
+            color: #aeb0af;
+
+            font-size: 11px;
+
+            letter-spacing: 0.28em;
+
+            text-transform: uppercase;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(90px, 15vw, 180px);
+
+            font-weight: 900;
+
+            line-height: 0.78;
+
+            letter-spacing: -0.08em;
+        }
+
+        .hero h1 span {
+            display: block;
+
+            margin-top: 25px;
+            margin-left: 7px;
+
+            font-size: clamp(18px, 3vw, 32px);
+
+            letter-spacing: 0.42em;
+
+            line-height: 1;
+        }
+
+        .hero-description {
+            max-width: 450px;
+
+            margin-top: 32px;
+
+            color: #aeb0b0;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+        .buttons {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 30px;
+
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+
+            padding: 14px 20px;
+
+            border-radius: 100px;
+
+            border: 1px solid rgba(255,255,255,0.25);
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.13em;
+
+            transition: 0.3s;
+        }
+
+        .button.primary {
+            background: white;
+            color: #08090a;
+            border-color: white;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+
+        /* ================= SECTIONS ================= */
+
+        section {
+            padding: 110px 0;
+        }
+
+        .section-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-end;
+
+            gap: 30px;
+
+            margin-bottom: 45px;
+        }
+
+        .section-number {
+            color: #777;
+
+            font-size: 10px;
+
+            letter-spacing: 0.25em;
+
+            text-transform: uppercase;
+
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: clamp(40px, 6vw, 70px);
+
+            line-height: 0.95;
+
+            letter-spacing: -0.06em;
+        }
+
+        .section-description {
+            max-width: 340px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        /* ================= ABOUT ================= */
+
+        .about-card {
+            max-width: 850px;
+
+            margin: auto;
+
+            padding: 45px;
+
+            background: var(--card);
+
+            border: 1px solid var(--line);
+
+            border-radius: 26px;
+        }
+
+        .quote {
+            font-family: "Playfair Display", serif;
+
+            font-size: 32px;
+
+            line-height: 1.25;
+        }
+
+        .about-text {
+            max-width: 650px;
+
+            margin-top: 25px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+        .facts {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+
+            margin-top: 40px;
+        }
+
+        .fact {
+            border-top: 1px solid var(--line);
+
+            padding-top: 18px;
+        }
+
+        .fact small {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #707373;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.16em;
+        }
+
+        .fact strong {
+            font-size: 14px;
+        }
+
+
+        /* ================= SERVICES ================= */
+
+        .services {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 1px;
+
+            background: var(--line);
+
+            border: 1px solid var(--line);
+
+            border-radius: 22px;
+
+            overflow: hidden;
+        }
+
+        .service {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 22px 24px;
+
+            background: var(--card);
+
+            transition: 0.25s;
+        }
+
+        .service:hover {
+            background: var(--card-hover);
+        }
+
+        .service-name {
+            font-size: 14px;
+        }
+
+        .service-price {
+            white-space: nowrap;
+
+            color: #c8cac9;
+
+            font-size: 13px;
+        }
+
+
+        /* ================= LOCATIONS ================= */
+
+        .locations {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+        }
+
+        .location {
+            padding: 30px;
+
+            background: var(--card);
+
+            border: 1px solid var(--line);
+
+            border-radius: 22px;
+        }
+
+        .location-number {
+            color: #707373;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.2em;
+        }
+
+        .location h3 {
+            margin-top: 18px;
+
+            font-size: 25px;
+        }
+
+        .location p {
+            margin-top: 10px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+        .map-link {
+            display: inline-block;
+
+            margin-top: 22px;
+
+            padding-bottom: 5px;
+
+            border-bottom: 1px solid #777;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.15em;
+        }
+
+
+        /* ================= CONTACT ================= */
+
+        .contact {
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+
+            gap: 30px;
+
+            padding: 55px;
+
+            border-radius: 28px;
+
+            border: 1px solid var(--line);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #17191a,
+                    #0d0f10
+                );
+        }
+
+        .contact-right {
+            text-align: right;
+        }
+
+        .hours {
+            margin-bottom: 18px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 30px 0 40px;
+
+            color: #666969;
+
+            font-size: 10px;
+
+            letter-spacing: 0.13em;
+
+            text-transform: uppercase;
+        }
+
+
+        /* ================= ANIMATION ================= */
+
+        .reveal {
+            opacity: 0;
+
+            transform: translateY(25px);
+
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 720px) {
+
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: 92svh;
+
+                padding: 125px 0 45px;
+            }
+
+            .hero h1 {
+                font-size: 88px;
+            }
+
+            .hero h1 span {
+                font-size: 17px;
+
+                letter-spacing: 0.3em;
+            }
+
+            section {
+                padding: 78px 0;
+            }
+
+            .section-header {
+                display: block;
+
+                margin-bottom: 30px;
+            }
+
+            .section-description {
+                margin-top: 18px;
+            }
+
+            .about-card {
+                padding: 28px;
+            }
+
+            .quote {
+                font-size: 27px;
+            }
+
+            .facts {
+                grid-template-columns: 1fr;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .service {
+                padding: 18px;
+            }
+
+            .locations {
+                grid-template-columns: 1fr;
+            }
+
+            .contact {
+                display: block;
+
+                padding: 30px;
+            }
+
+            .contact-right {
+                margin-top: 28px;
+
+                text-align: left;
+            }
+
+            footer {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<header id="header">
+
+    <div class="container">
+
+        <nav>
+
+            <a href="#top" class="logo">
+                818
+            </a>
+
+            <div class="nav-links">
+
+                <a href="#about">
+                    О нас
+                </a>
+
+                <a href="#services">
+                    Услуги
+                </a>
+
+                <a href="#locations">
+                    Локации
+                </a>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<main id="top">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="hero-content reveal">
+
+                <div class="location-label">
+                    Tashkent · Uzbekistan
+                </div>
+
+                <h1>
+                    818
+
+                    <span>
+                        BARBERSHOP
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+                    Создаём стиль каждый день.
+                    Мужские стрижки, борода и уход
+                    в атмосфере 818.
+                </p>
+
+                <div class="buttons">
+
+                    <a
+                        href="#services"
+                        class="button primary"
+                    >
+                        Услуги
+                    </a>
+
+                    <a
+                        href="https://www.instagram.com/818barbers/"
+                        target="_blank"
+                        class="button"
+                    >
+                        Instagram
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+
+                <div>
+
+                    <div class="section-number">
+                        01 — 818
+                    </div>
+
+                    <h2>
+                        Не просто<br>
+                        стрижка.
+                    </h2>
+
+                </div>
+
+                <p class="section-description">
+                    Современный мужской барбершоп
+                    с узнаваемой атмосферой,
+                    вниманием к деталям
+                    и понятным сервисом.
+                </p>
+
+            </div>
+
+
+            <div class="about-card reveal">
+
+                <div class="quote">
+                    «Создаём стиль каждый день»
+                </div>
+
+                <p class="about-text">
+                    818 — мужской барбершоп в Ташкенте,
+                    где всё просто: хороший мастер,
+                    аккуратная работа и атмосфера,
+                    в которую хочется вернуться.
+                </p>
+
+
+                <div class="facts">
+
+                    <div class="fact">
+
+                        <small>
+                            Формат
+                        </small>
+
+                        <strong>
+                            Мужская парикмахерская
+                        </strong>
+
+                    </div>
+
+
+                    <div class="fact">
+
+                        <small>
+                            Время
+                        </small>
+
+                        <strong>
+                            10:00 — 22:00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="fact">
+
+                        <small>
+                            Город
+                        </small>
+
+                        <strong>
+                            Ташкент
+                        </strong>
+
+                    </div>
+
+
+                    <div class="fact">
+
+                        <small>
+                            Instagram
+                        </small>
+
+                        <strong>
+                            @818barbers
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SERVICES -->
+
+    <section id="services">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+
+                <div>
+
+                    <div class="section-number">
+                        02 — Services
+                    </div>
+
+                    <h2>
+                        Услуги.
+                    </h2>
+
+                </div>
+
+                <p class="section-description">
+                    Основные услуги и актуальные
+                    цены барбершопа.
+                </p>
+
+            </div>
+
+
+            <div class="services reveal">
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Мужская стрижка
+                    </span>
+                    <span class="service-price">
+                        120 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Окантовка
+                    </span>
+                    <span class="service-price">
+                        45 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Стрижка под машинку
+                    </span>
+                    <span class="service-price">
+                        80 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Укладка + мытьё головы
+                    </span>
+                    <span class="service-price">
+                        50 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Бритьё головы
+                    </span>
+                    <span class="service-price">
+                        100 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Детская стрижка
+                    </span>
+                    <span class="service-price">
+                        85 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Моделирование бороды
+                    </span>
+                    <span class="service-price">
+                        85 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Королевское бритьё
+                    </span>
+                    <span class="service-price">
+                        85 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Камуфляж бороды
+                    </span>
+                    <span class="service-price">
+                        70 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Камуфляж седины
+                    </span>
+                    <span class="service-price">
+                        85 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Скраб
+                    </span>
+                    <span class="service-price">
+                        50 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Чёрная маска
+                    </span>
+                    <span class="service-price">
+                        50 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Чистка лица
+                    </span>
+                    <span class="service-price">
+                        150 000 сум
+                    </span>
+                </div>
+
+
+                <div class="service">
+                    <span class="service-name">
+                        Воск одной зоны
+                    </span>
+                    <span class="service-price">
+                        30 000 сум
+                    </span>
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- LOCATIONS -->
+
+    <section id="locations">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+
+                <div>
+
+                    <div class="section-number">
+                        03 — Locations
+                    </div>
+
+                    <h2>
+                        Где нас<br>
+                        найти.
+                    </h2>
+
+                </div>
+
+                <p class="section-description">
+                    Два филиала в Ташкенте.
+                    Работаем ежедневно
+                    с 10:00 до 22:00.
+                </p>
+
+            </div>
+
+
+            <div class="locations">
+
+
+                <article class="location reveal">
+
+                    <div class="location-number">
+                        01 / Чиланзар
+                    </div>
+
+                    <h3>
+                        Чиланзар-1
+                    </h3>
+
+                    <p>
+                        Рядом с Монументом Гагарина.
+                    </p>
+
+                    <a
+                        class="map-link"
+                        href="https://www.google.com/maps/search/?api=1&query=Barbershop+818+Tashkent"
+                        target="_blank"
+                    >
+                        Открыть карту ↗
+                    </a>
+
+                </article>
+
+
+                <article class="location reveal">
+
+                    <div class="location-number">
+                        02 / Сергели
+                    </div>
+
+                    <h3>
+                        Сергели-6
+                    </h3>
+
+                    <p>
+                        Второй филиал сети 818
+                        в Ташкенте.
+                    </p>
+
+                    <a
+                        class="map-link"
+                        href="https://www.google.com/maps/search/?api=1&query=Barbershop+818+Sergeli+Tashkent"
+                        target="_blank"
+                    >
+                        Открыть карту ↗
+                    </a>
+
+                </article>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTACT -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="contact reveal">
+
+                <div>
+
+                    <div class="section-number">
+                        04 — Contact
+                    </div>
+
+                    <h2>
+                        Увидимся<br>
+                        в 818.
+                    </h2>
+
+                </div>
+
+
+                <div class="contact-right">
+
+                    <div class="hours">
+                        Ежедневно · 10:00 — 22:00
+                    </div>
+
+                    <a
+                        href="https://www.instagram.com/818barbers/"
+                        target="_blank"
+                        class="button primary"
+                    >
+                        Instagram ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<footer class="container">
+
+    <span>
+        © 818 Barbershop
+    </span>
+
+    <span>
+        Tashkent · Uzbekistan
+    </span>
+
+</footer>
+
+
+
+<script>
+
+    /* HEADER */
+
+    const header =
+        document.getElementById("header");
+
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            if (window.scrollY > 20) {
+
+                header.classList.add("scrolled");
+
+            } else {
+
+                header.classList.remove("scrolled");
+
+            }
+
+        },
+        { passive: true }
+    );
+
+
+    /* ANIMATIONS */
+
+    const observer =
+        new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach(
+                    (entry) => {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            entry.target.classList.add(
+                                "visible"
+                            );
+
+                            observer.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    }
+                );
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+    document
+        .querySelectorAll(".reveal")
+        .forEach(
+            (element) => {
+
+                observer.observe(element);
+
+            }
+        );
+
+</script>
+
+
+</body>
+</html>
